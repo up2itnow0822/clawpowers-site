@@ -26,22 +26,3 @@ export function ProductPage({ title, description, children }: {
     </>
   );
 }
-
-export function Checkout({ value }: { value: string | undefined }) {
-  let checkout: URL | undefined;
-  try {
-    const url = new URL(value ?? "");
-    if (url.origin === "https://buy.stripe.com" && !url.username && !url.password &&
-        /^\/[A-Za-z0-9_]+\/?$/.test(url.pathname)) {
-      checkout = url;
-    }
-  } catch {
-    // Missing and malformed values leave checkout unavailable.
-  }
-
-  return checkout ? (
-    <a className="inline-flex rounded-md bg-cyan-300 px-5 py-3 font-semibold text-slate-950" href={checkout.href}>
-      View pricing on Stripe
-    </a>
-  ) : <p className="text-sm text-slate-400">Checkout is currently unavailable.</p>;
-}

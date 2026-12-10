@@ -19,7 +19,7 @@ export function SiteFooter() {
     <footer className="aae-footer">
       <span>© 2026 AI Agent Economy LLC</span>
       <span>ai-agent-economy.com</span>
-      <Link href="/archive/clawpowers">ClawPowers archive</Link>
+      <Link href="/swarmbudget">SwarmBudget</Link>
     </footer>
   );
 }
