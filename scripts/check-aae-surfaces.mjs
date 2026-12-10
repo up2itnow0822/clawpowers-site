@@ -18,7 +18,7 @@ const layout = read("app/layout.tsx");
 const hero = read("app/components/Hero.tsx");
 const chrome = read("app/components/SiteChrome.tsx");
 const css = read("app/globals.css");
-const archiveHome = read("app/archive/clawpowers/page.tsx");
+const archiveHome = read("archived-source/clawpowers/page.tsx");
 
 for (const rel of [
   "app/icon.png",
@@ -30,16 +30,13 @@ for (const rel of [
   "public/brand/hero-banner.webp",
   "public/brand/hero-city.webp",
   "public/brand/hero-water.webp",
-  "public/brand/live/banner.jpg",
-  "public/brand/live/banner-830.jpg",
-  "public/og.jpg",
-  "app/archive/clawpowers/page.tsx",
-  "app/archive/clawpowers/docs/page.tsx",
-  "app/archive/clawpowers/agent/page.tsx",
-  "app/archive/clawpowers/examples/page.tsx",
-  "app/archive/clawpowers/faq/page.tsx",
-  "app/archive/clawpowers/frameworks/page.tsx",
-  "app/archive/clawpowers/license/page.tsx",
+  "archived-source/clawpowers/page.tsx",
+  "archived-source/clawpowers/docs/page.tsx",
+  "archived-source/clawpowers/agent/page.tsx",
+  "archived-source/clawpowers/examples/page.tsx",
+  "archived-source/clawpowers/faq/page.tsx",
+  "archived-source/clawpowers/frameworks/page.tsx",
+  "archived-source/clawpowers/license/page.tsx",
 ]) {
   if (!existsSync(join(root, rel))) failures.push(`missing file: ${rel}`);
 }
@@ -47,25 +44,22 @@ for (const rel of [
 for (const [label, haystack, needle] of [
   ["homepage title lockup", hero, "AI AGENT"],
   ["homepage company line", hero, "ECONOMY LLC"],
-  ["live framed banner", homepage, "/brand/live/banner.jpg"],
-  ["live banner srcset", homepage, "/brand/live/banner-830.jpg 830w, /brand/live/banner.jpg 1660w"],
-  ["live tagline", homepage, "Building the financial rails for the agentic economy."],
+  ["live tagline", homepage, "Software for building and operating AI agents."],
   ["rebuild status", homepage, "We&apos;re rebuilding this site. More coming soon."],
   ["live trait Agent-native", homepage, "Agent-native"],
   ["live trait Protocol-first", homepage, "Protocol-first"],
-  ["live trait Borderless finance", homepage, "Borderless finance"],
+  ["live trait Local tools", homepage, "Local tools"],
   ["live trait Future-proof", homepage, "Future-proof"],
-  ["live banner frame", css, ".aae-banner"],
   ["live holding main", css, ".aae-live"],
   ["header wordmark", chrome, "AI Agent Economy LLC"],
   ["footer copyright", chrome, "© 2026 AI Agent Economy LLC"],
   ["footer domain as text", chrome, ">ai-agent-economy.com</span>"],
-  ["archive link", chrome, "/archive/clawpowers"],
+  ["product link", chrome, "/swarmbudget"],
   ["layout title", layout, "AI Agent Economy LLC"],
   ["layout canonical", layout, "https://ai-agent-economy.com"],
   ["Space Grotesk", layout, "Space_Grotesk"],
   ["JetBrains Mono", layout, "JetBrains_Mono"],
-  ["hero tagline", hero, "BUILDING THE FINANCIAL RAILS FOR THE AGENTIC ECONOMY."],
+  ["hero tagline", hero, "SOFTWARE FOR BUILDING AND OPERATING AI AGENTS."],
   ["hero left rail", hero, "WEALTH THROUGH MOVEMENT"],
   ["hero right rail", hero, "ANCIENT ROUTES."],
   ["live site CTA", hero, "https://www.ai-agent-economy.com"],
