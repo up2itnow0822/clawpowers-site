@@ -46,3 +46,12 @@ npm run build
 ## Rollback
 
 The archived ClawPowers App Router tree lives at `app/archive/clawpowers`. To restore it as the public home page, move those routes back to `app/` (home, docs, examples, frameworks, agent, faq, license) and restore the previous metadata in `app/layout.tsx`.
+
+### Product routes
+
+`/swarmbudget`, `/guardian`, `/privacy`, and `/terms` share a product layout.
+Set `SWARMBUDGET_STRIPE_CHECKOUT_URL` and `GUARDIAN_STRIPE_CHECKOUT_URL`
+to approved Stripe Payment Links to enable pricing buttons. Unset or invalid
+values leave checkout unavailable. Before enabling recurring checkout, review
+the privacy and terms copy and verify subscription cancellation in Stripe's
+customer portal.
