@@ -6,7 +6,7 @@ const supportedOpenClaw = "2026.5.7";
 const homepage = readFileSync(join(repoRoot, "archived-source", "clawpowers", "page.tsx"), "utf8");
 const docs = readFileSync(join(repoRoot, "archived-source", "clawpowers", "docs", "page.tsx"), "utf8");
 const agent = readFileSync(join(repoRoot, "archived-source", "clawpowers", "agent", "page.tsx"), "utf8");
-const demoProof = readFileSync(join(repoRoot, "public", "demo", "clawpowers-install-init-proof.txt"), "utf8");
+const demoProof = readFileSync(join(repoRoot, "archived-source", "assets", "demo", "clawpowers-install-init-proof.txt"), "utf8");
 
 const failures = [];
 
@@ -37,7 +37,7 @@ for (const [file, text] of [
   ["archived-source/clawpowers/page.tsx", homepage],
   ["archived-source/clawpowers/docs/page.tsx", docs],
   ["archived-source/clawpowers/agent/page.tsx", agent],
-  ["public/demo/clawpowers-install-init-proof.txt", demoProof],
+  ["archived-source/assets/demo/clawpowers-install-init-proof.txt", demoProof],
 ]) {
   if (/2026\.4\.14/.test(text)) failures.push(`${file} contains stale OpenClaw 2026.4.14 text`);
 }
