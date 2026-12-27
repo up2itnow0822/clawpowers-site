@@ -4,10 +4,10 @@ This is the AI Agent Economy LLC marketing site on Next.js 16 (App Router) + Tai
 
 ## Current product surface
 
-- Public home (`app/page.tsx`) is the AI Agent Economy site, not ClawPowers.
-- Live holding page from https://www.ai-agent-economy.com is recreated below the hero in the same order: framed banner, tagline, rebuild status with amber pulse, then the `/Agent-native` `/Protocol-first` `/Borderless finance` `/Future-proof` chips. Do not add invented marketing sections on `/`.
-- Live production is one HTML document. Paths like `/about` 200 because they serve that same file, not because they are distinct routes — do not invent extra public pages.
-- Brand assets live in `public/brand/` (app icon, hero banner PNG + WebP). The live holding banner JPEGs are in `public/brand/live/`. Tab icons are `app/icon.png` / `public/favicon.png`.
+- Public home (`app/page.tsx`) is the AI Agent Economy LLC site, not ClawPowers.
+- Below the hero, `/` renders the holding section in order: tagline (`Software for building and operating AI agents.`), rebuild status with amber pulse, and the four non-payment chips (`/Agent-native`, `/Protocol-first`, `/Local tools`, `/Future-proof`). Legacy payment/custody banner assets and `Borderless finance` copy were intentionally removed from public launch surfaces to enforce `HOLD_PAYMENTS` isolation. Do not add invented marketing sections on `/`.
+- Standalone Wave-1 public product and policy pages live under `app/(products)/`: `/swarmbudget`, `/guardian`, `/privacy`, and `/terms` (with paid checkout disabled until Stripe Payment Links are wired, and public legal copy validated fail-closed by `scripts/check-launch-config.mjs` via `app/(products)/legal-config.mjs` with environment-variable overrides). Do not add unrelated extra public pages.
+- Brand assets live in `public/brand/` (app icon, hero banner PNG + WebP). Tab icons are `app/icon.png` / `public/favicon.png`.
 
 ## Hero contract
 
@@ -25,19 +25,18 @@ On small screens the mark stacks above the type and the left/right rail copy is 
 
 ## Archive / rollback
 
-Do not delete ClawPowers content. It was moved to:
+Do not delete ClawPowers source content. To keep legacy payment/x402 materials out of public launch routes (`HOLD_PAYMENTS` isolation), the archive was moved outside the Next.js App Router to:
 
-- `app/archive/clawpowers/` — pages, original `SiteShell`, and nav retargeted to archive URLs
-- Public URL prefix: `/archive/clawpowers`
+- `archived-source/clawpowers/` — preserved pages, original `SiteShell`, and demo assets (excluded from TypeScript/public routing)
 
-`scripts/check-release-surfaces.mjs` still pins OpenClaw `2026.5.7` against the **archived** home/docs/agent files.
+`scripts/check-release-surfaces.mjs` still pins OpenClaw `2026.5.7` against the preserved files under `archived-source/clawpowers/`.
 
 ## Commands
 
 - `npm run dev` — local site
 - `npm run lint` — `tsc --noEmit`
 - `npm test` — archive release-surface check + AAE lockup check
-- `npm run build` — Next.js production build (this is what CI runs)
+- `npm run build` — Next.js production build (runs `scripts/check-launch-config.mjs` prebuild gate; this is what CI runs)
 
 There is no ESLint config in this repo. Typecheck is the lint gate. Do not add a new test runner unless asked.
 
@@ -46,4 +45,4 @@ There is no ESLint config in this repo. Typecheck is the lint gate. Do not add a
 - Merging PRs or marking them ready
 - Pushing to `main`
 - Deploying or changing Vercel project settings
-- Rewriting archived ClawPowers copy except to keep links working under `/archive/clawpowers`
+- Re-exposing archived payment/x402 ClawPowers routes publicly under `app/`
