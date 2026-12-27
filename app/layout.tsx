@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -19,9 +17,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Agent Economy LLC — Building the financial rails for the agentic economy",
+  title: "AI Agent Economy LLC — Software for building and operating AI agents",
   description:
-    "AI Agent Economy LLC. Building the financial rails for the agentic economy. Our new site is on the way.",
+    "AI Agent Economy LLC. Software for building and operating AI agents. Our new site is on the way.",
   metadataBase: new URL("https://ai-agent-economy.com"),
   applicationName: "AI Agent Economy LLC",
   icons: {
@@ -30,24 +28,15 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "AI Agent Economy LLC",
-    description: "Building the financial rails for the agentic economy.",
+    description: "Software for building and operating AI agents.",
     url: "https://ai-agent-economy.com",
     siteName: "AI Agent Economy LLC",
     type: "website",
-    images: [
-      {
-        url: "/og.jpg",
-        width: 1660,
-        height: 514,
-        alt: "AI Agent Economy LLC — Building the financial rails for the agentic economy",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "AI Agent Economy LLC",
-    description: "Building the financial rails for the agentic economy.",
-    images: ["/og.jpg"],
+    description: "Software for building and operating AI agents.",
   },
   alternates: {
     canonical: "https://ai-agent-economy.com",
@@ -64,8 +53,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${mono.variable}`}>
       <body>
         {children}
-        <Analytics />
-        <SpeedInsights />
       </body>
     </html>
   );

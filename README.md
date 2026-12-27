@@ -1,20 +1,12 @@
 # AI Agent Economy LLC
 
-Marketing site for [AI Agent Economy LLC](https://www.ai-agent-economy.com): **building the financial rails for the agentic economy**.
-
-This repository previously launched ClawPowers. ClawPowers is paused. The home page is now the AI Agent Economy brand surface. The previous ClawPowers site is preserved and can be rolled back.
+Product site for AI Agent Economy LLC.
 
 ## Routes
 
-- `/` — AI Agent Economy cinematic hero plus the live holding page (framed banner, tagline, rebuild status, four chips)
-- Live production is a single HTML document. Extra paths on https://www.ai-agent-economy.com return that same homepage, so this repo does not invent extra public routes.
-- `/archive/clawpowers` — archived ClawPowers home
-- `/archive/clawpowers/agent`
-- `/archive/clawpowers/docs`
-- `/archive/clawpowers/examples`
-- `/archive/clawpowers/faq`
-- `/archive/clawpowers/frameworks`
-- `/archive/clawpowers/license`
+- `/` — AI Agent Economy home
+- `/swarmbudget` and `/guardian` — product plans
+- `/privacy` and `/terms` — launch policy drafts
 
 ## Brand
 
@@ -43,6 +35,17 @@ npm run build
 
 `npm test` checks archived ClawPowers release pins and the new AI Agent Economy lockup, live copy, fonts, and favicon.
 
-## Rollback
+## Launch configuration
 
-The archived ClawPowers App Router tree lives at `app/archive/clawpowers`. To restore it as the public home page, move those routes back to `app/` (home, docs, examples, frameworks, agent, faq, license) and restore the previous metadata in `app/layout.tsx`.
+The old ClawPowers content is preserved under `archived-source/`, outside the
+App Router. The site does not load Vercel Analytics or Speed Insights.
+
+Production builds require `NEXT_PUBLIC_LEGAL_ADDRESS`, `LEGAL_EFFECTIVE_DATE`,
+`LEGAL_POST_CLOSURE_RETENTION`, `LEGAL_SUPPORT_RETENTION`, and
+`LEGAL_HOST_RETENTION`. Set `CLAWPOWERS_LAUNCH_BUILD=1` to check the same
+configuration in a pre-production build.
+
+Paid checkout remains disabled. Before enabling it, verify the six paid
+Stripe test-mode product/price links, payment authorization and consent
+records, recurring billing, authenticated portal cancellation, and access
+revocation. Obtain approval of the final privacy and terms text.

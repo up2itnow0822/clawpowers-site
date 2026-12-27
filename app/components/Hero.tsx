@@ -5,7 +5,7 @@ import { AeMonogram } from "./AeMonogram";
 import { EmberField } from "./EmberField";
 import { useReducedMotion } from "../lib/motion";
 
-const TAGLINE = "BUILDING THE FINANCIAL RAILS FOR THE AGENTIC ECONOMY.";
+const TAGLINE = "SOFTWARE FOR BUILDING AND OPERATING AI AGENTS.";
 const LEFT_RAIL = ["WEALTH THROUGH MOVEMENT", "POWER THROUGH INFRASTRUCTURE", "AGENTS WITHOUT BORDERS"];
 const RIGHT_RAIL = ["ANCIENT ROUTES.", "AUTONOMOUS FUTURES.", "SAME HUMAN DRIVE."];
 
