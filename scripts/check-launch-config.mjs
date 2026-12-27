@@ -1,3 +1,5 @@
+import { resolveLegalConfig } from "../app/(products)/legal-config.mjs";
+
 const requireLaunchConfig = process.env.VERCEL_ENV === "production" || process.env.CLAWPOWERS_LAUNCH_BUILD === "1";
 
 if (requireLaunchConfig) {
@@ -8,9 +10,19 @@ if (requireLaunchConfig) {
     "LEGAL_SUPPORT_RETENTION",
     "LEGAL_HOST_RETENTION",
   ];
-  const missing = required.filter(key => !process.env[key]?.trim());
-  if (missing.length) {
-    console.error("Launch build blocked. Missing legal configuration: " + missing.join(", "));
+  const problems = [];
+  for (const key of required) {
+    const value = resolveLegalConfig(key);
+    if (!value) {
+      problems.push(`${key} (missing)`);
+    } else if (/\b(pending|placeholder|draft)\b/i.test(value)) {
+      problems.push(`${key} (contains placeholder text)`);
+    } else if (/\b\d{2}-\d{7}\b/.test(value)) {
+      problems.push(`${key} (appears to contain a tax ID)`);
+    }
+  }
+  if (problems.length) {
+    console.error("Launch build blocked. Invalid legal configuration: " + problems.join(", "));
     process.exitCode = 1;
   }
 }

@@ -1,13 +1,14 @@
 import { LegalPage } from "../legal";
+import { resolveLegalConfig } from "../legal-config.mjs";
 import { pageMetadata } from "../product";
 
 export const metadata = pageMetadata("Privacy Policy | ClawPowers", "Privacy Policy for ClawPowers.", "/privacy");
 export const dynamic = "force-dynamic";
 
 export default function Page() {
-  const postClosure = process.env.LEGAL_POST_CLOSURE_RETENTION?.trim() || "a period pending confirmation before launch";
-  const supportPeriod = process.env.LEGAL_SUPPORT_RETENTION?.trim() || "a period pending confirmation before launch";
-  const hostPeriod = process.env.LEGAL_HOST_RETENTION?.trim() || "a period pending confirmation before launch";
+  const postClosure = resolveLegalConfig("LEGAL_POST_CLOSURE_RETENTION") || "a period pending confirmation before launch";
+  const supportPeriod = resolveLegalConfig("LEGAL_SUPPORT_RETENTION") || "a period pending confirmation before launch";
+  const hostPeriod = resolveLegalConfig("LEGAL_HOST_RETENTION") || "a period pending confirmation before launch";
   return <LegalPage title="Privacy Policy">
     <p>AI Agent Economy LLC operates SwarmBudget and ClawGuardian on clawpowers.ai.</p>
     <h2>What we collect and why</h2>

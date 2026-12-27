@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
+import { resolveLegalConfig } from "./legal-config.mjs";
 
 export const support = "euler-agenteconomy@agentmail.to";
 
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
-  const effective = process.env.LEGAL_EFFECTIVE_DATE?.trim();
-  const address = process.env.NEXT_PUBLIC_LEGAL_ADDRESS?.trim();
+  const effective = resolveLegalConfig("LEGAL_EFFECTIVE_DATE");
+  const address = resolveLegalConfig("NEXT_PUBLIC_LEGAL_ADDRESS");
 
   return (
     <article className="space-y-5 text-slate-300 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-slate-100">
