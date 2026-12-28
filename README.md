@@ -45,7 +45,11 @@ Production builds require `NEXT_PUBLIC_LEGAL_ADDRESS`, `LEGAL_EFFECTIVE_DATE`,
 `LEGAL_HOST_RETENTION`. Set `CLAWPOWERS_LAUNCH_BUILD=1` to check the same
 configuration in a pre-production build.
 
-Paid checkout remains disabled. Before enabling it, verify the six paid
-Stripe test-mode product/price links, payment authorization and consent
-records, recurring billing, authenticated portal cancellation, and access
-revocation. Obtain approval of the final privacy and terms text.
+Both product pages link to Stripe-hosted checkout for the monthly Pro,
+annual Pro, and monthly Team plans. Each Subscribe button requires the
+recurring-charge checkbox for that plan. Manage or cancel subscription
+opens the hosted Stripe Customer Portal. The Free OSS option requires no card.
+
+Before production launch, verify payment authorization and recorded consent,
+renewal, authenticated cancellation, and paid-access revocation in Stripe
+test mode. Confirm approval of the final privacy and terms text.
