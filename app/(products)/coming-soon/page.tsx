@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { resolveLegalConfig } from "../legal-config.mjs";
 import { pageMetadata, ProductPage } from "../product";
 
 const description = "Active research and engineering tracks in development at AI Agent Economy LLC.";
 
 export const metadata = pageMetadata("Coming Soon | AI Agent Economy LLC", description, "/coming-soon");
+export const dynamic = "force-dynamic";
 
 const roadmap = [
   {
@@ -51,6 +53,8 @@ const roadmap = [
 ] as const;
 
 export default function Page() {
+  const address = resolveLegalConfig("NEXT_PUBLIC_LEGAL_ADDRESS");
+
   return (
     <ProductPage title="Coming Soon" description={description}>
       <p>
@@ -85,7 +89,7 @@ export default function Page() {
           with the subject <strong>Early access — &lt;product&gt;</strong>.
         </p>
         <p className="text-sm text-slate-400">
-          AI Agent Economy LLC · 5900 Balcones Drive Ste 100, Austin, TX 78731, US ·{" "}
+          AI Agent Economy LLC{address ? ` · ${address}` : ""} ·{" "}
           <Link href="/privacy" className="underline">Privacy Policy</Link>. To stop future update emails at any
           time, reply Unsubscribe.
         </p>

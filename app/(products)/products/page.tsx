@@ -76,7 +76,7 @@ export default function Page() {
       <section className="space-y-3 rounded-lg border border-slate-800 p-5">
         <p>
           We are actively developing local-first agent memory, a custom Rust microkernel and agent operating
-          system, formally checked agent identity primitives, coding-agent decision logs, and Lean review tooling.
+          system, Lean 4 agent identity primitives (in local evaluation), coding-agent decision logs, and Lean review tooling.
           None of these are accepting paid orders yet.
         </p>
         <div className="pt-1 text-sm">
