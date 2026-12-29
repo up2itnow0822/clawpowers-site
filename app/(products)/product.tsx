@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
-  const url = new URL(path, "https://clawpowers.ai");
+  const url = new URL(path, "https://ai-agent-economy.com");
 
   return {
     title,
     description,
     alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: "ClawPowers", type: "website" },
+    openGraph: { title, description, url, siteName: "AI Agent Economy LLC", type: "website" },
     twitter: { card: "summary", title, description },
   };
 }
