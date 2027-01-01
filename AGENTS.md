@@ -8,6 +8,7 @@ This is the AI Agent Economy LLC marketing site on Next.js 16 (App Router) + Tai
 - Below the hero, `/` renders the holding section in order: tagline (`Software for building and operating AI agents.`), rebuild status with amber pulse, and the four non-payment chips (`/Agent-native`, `/Protocol-first`, `/Local tools`, `/Future-proof`). Legacy payment/custody banner assets and `Borderless finance` copy were intentionally removed from public launch surfaces to enforce `HOLD_PAYMENTS` isolation. Do not add invented marketing sections on `/`.
 - Standalone Wave-1 public product and policy pages live under `app/(products)/`: `/swarmbudget`, `/guardian`, `/privacy`, and `/terms` (with paid checkout disabled until Stripe Payment Links are wired, and public legal copy validated fail-closed by `scripts/check-launch-config.mjs` via `app/(products)/legal-config.mjs` with environment-variable overrides). Do not add unrelated extra public pages.
 - Brand assets live in `public/brand/` (app icon, hero banner PNG + WebP). Tab icons are `app/icon.png` / `public/favicon.png`.
+- Additional catalog, services, and active R&D pages live under `app/(products)/`: `/products`, `/services`, and `/coming-soon` (non-custodial only; zero `Anvil` external promotion and zero `HOLD_PAYMENTS` references; paid checkout remains disabled until launch activation).
 
 ## Hero contract
 
